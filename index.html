@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aakash Singh | Personal Profile</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+        :root {
+            --bg-color: #fcfcfc;
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --accent-color: #8c2a3e;
+            --accent-light: #fdfafb;
+            --border-color: #eaeaea;
+            --section-bg: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 25px;
+            border: 4px solid var(--section-bg);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.02);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            margin-bottom: 30px;
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--accent-color);
+            max-width: 650px;
+            margin: 0 auto;
+            font-family: 'Playfair Display', serif;
+            line-height: 1.6;
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .text-block {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        /* Cards & Lists */
+        .card {
+            background: var(--section-bg);
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.04);
+        }
+
+        .fact-list {
+            list-style: none;
+        }
+
+        .fact-list li {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .fact-list li:last-child {
+            border-bottom: none;
+        }
+
+        .fact-label {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .fact-value {
+            color: var(--text-secondary);
+            text-align: right;
+        }
+
+        .fact-value a {
+            color: var(--accent-color);
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+        }
+
+        .fact-value a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: #f4f4f4;
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .tag:hover {
+            background: #e8e8e8;
+        }
+
+        /* Timeline / Journey */
+        .timeline-item {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            border-left: 2px solid var(--accent-color);
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            font-size: 1.15rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-desc {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            margin-top: 35px;
+            padding: 30px;
+            background: var(--accent-light);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box h4 {
+            margin-bottom: 12px;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        /* AI Section Special Styling */
+        .ai-section {
+            background-color: #fcfcfc;
+            border-radius: 12px;
+            padding: 45px;
+            margin-top: 40px;
+            border: 1px dashed #d1d1d1;
+        }
+
+        .ai-disclaimer {
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 2.5rem;
+            }
+            .fact-list li {
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+            }
+            .fact-value {
+                text-align: left;
+                margin-top: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <!-- Profile Image -->
+            <img src="WhatsApp Image 2025-03-29 at 1.55.29 PM.jpeg" alt="Aakash Singh" class="profile-img">
+            
+            <h1>Aakash Singh</h1>
+            <div class="subtitle">Data Scientist • Explorer of Ideas • Lifelong Student</div>
+            <div class="quote">"A life guided by curiosity, grounded in family, and enriched by learning."</div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Welcome Section -->
+        <section id="welcome">
+            <h2 class="section-title">Welcome</h2>
+            <p class="text-block">Hello, and thank you for visiting.</p>
+            <p class="text-block">This isn't a traditional matrimonial profile. Rather than listing facts about myself, I wanted to create a space that reflects who I am—my journey, interests, values, and the kind of life I hope to build with someone.</p>
+            <p class="text-block">If, by the end of this page, you feel we've already had a conversation, then it has served its purpose.</p>
+        </section>
+
+        <!-- At a Glance Section -->
+        <section id="glance">
+            <h2 class="section-title">At a Glance</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <ul class="fact-list">
+                        <li><span class="fact-label">Age & DOB</span> <span class="fact-value">31 (14 June 1995)</span></li>
+                        <li><span class="fact-label">Height</span> <span class="fact-value">5' 9" (175 cm)</span></li>
+                        <li><span class="fact-label">Native Place</span> <span class="fact-value">Ballia, Uttar Pradesh</span></li>
+                        <li><span class="fact-label">Current City</span> <span class="fact-value">Bengaluru, Karnataka</span></li>
+                        <li><span class="fact-label">Lifestyle</span> <span class="fact-value">Flexitarian • Non-smoker • Non-drinker</span></li>
+                        <li><span class="fact-label">Religion</span> <span class="fact-value">Hindu (Kushwaha - Kashyap)</span></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <ul class="fact-list">
+                        <li><span class="fact-label">Profession</span> <span class="fact-value">Data Scientist (AI & Analytics)</span></li>
+                        <li><span class="fact-label">Current Role</span> <span class="fact-value">Senior Consultant at PayPal</span></li>
+                        <li><span class="fact-label">Education</span> <span class="fact-value">B.Tech + M.Tech (IDD), IIT BHU (2019)</span></li>
+                        <li><span class="fact-label">Income</span> <span class="fact-value">35 - 50 LPA</span></li>
+                        <li><span class="fact-label">Astrology</span> <span class="fact-value">Non-Manglik (Match not necessary)</span></li>
+                        <li><span class="fact-label">LinkedIn</span> <span class="fact-value"><a href="https://www.linkedin.com/in/aakashjitendra/" target="_blank" rel="noopener noreferrer">/in/aakashjitendra</a></span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Journey Section -->
+        <section id="journey">
+            <h2 class="section-title">My Journey</h2>
+            <p class="text-block">I have always been fascinated by understanding how things work.</p>
+            <p class="text-block">Engineering introduced me to mathematics and computing. My profession introduced me to finance, machine learning, and decision science. Over time, my curiosity expanded far beyond my career into history, philosophy, neuroscience, psychology, economics, music, and culture. For me, learning has never been confined to classrooms or job descriptions. It is simply how I enjoy living.</p>
+            
+            <div class="timeline-item" style="margin-top: 30px;">
+                <div class="timeline-title">Professional Path</div>
+                <div class="timeline-desc">I currently work as a Senior Consultant - Data Scientist at PayPal. Previously, I served as a lead Data Scientist at an NBFC and a RiskTech startup, having started my career with JPMorgan Chase. My work revolves around solving complex problems in banking and financial services.</div>
+            </div>
+        </section>
+
+        <!-- Beyond Work -->
+        <section id="interests">
+            <h2 class="section-title">Beyond Work</h2>
+            <p class="text-block">I believe a fulfilling life is built from many interests rather than a single profession. Some things I genuinely enjoy include:</p>
+            <div class="tag-container">
+                <span class="tag">📚 Reading</span>
+                <span class="tag">🏔 Trekking & Hiking</span>
+                <span class="tag">🌊 Surfing</span>
+                <span class="tag">🥊 Boxing & Strength Training</span>
+                <span class="tag">🧘 Yoga & Meditation</span>
+                <span class="tag">🚴 Cycling</span>
+                <span class="tag">🎼 Hindustani & Carnatic Classical</span>
+                <span class="tag">🏛 Bharatanatyam</span>
+                <span class="tag">🌍 Discovering Local Cultures</span>
+                <span class="tag">☕ Quiet Cafés</span>
+            </div>
+        </section>
+
+        <!-- Favorites & Media -->
+        <section id="favorites">
+            <h2 class="section-title">Things That Inspire Me</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3 style="margin-bottom: 10px;">Books & Ideas</h3>
+                    <p class="text-block" style="font-size: 0.95rem;">I enjoy books that change the way I think rather than simply entertain. My shelves usually hold:</p>
+                    <ul style="margin-left: 20px; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.8;">
+                        <li>History and Civilizations</li>
+                        <li>Philosophy & Spiritual Traditions</li>
+                        <li>Neuroscience & Biology</li>
+                        <li>Economics & AI</li>
+                        <li>Science Fiction</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="margin-bottom: 10px;">Music</h3>
+                    <p class="text-block" style="font-size: 0.95rem;">A good soundtrack is essential. I listen to:</p>
+                    <ul style="margin-left: 20px; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.8;">
+                        <li>Hindustani Classical</li>
+                        <li>Carnatic Classical</li>
+                        <li>Western Classical</li>
+                        <li>Instrumental</li>
+                        <li>Old Hindi Songs & Folk Music</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="margin-bottom: 10px;">Films & Shows</h3>
+                    <p class="text-block" style="font-size: 0.95rem;">I appreciate cinema that makes people think. Favorites include:</p>
+                    <ul style="margin-left: 20px; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.8;">
+                        <li>Arrival, Interstellar</li>
+                        <li>Eternal Sunshine of the Spotless Mind</li>
+                        <li>Stalker, Bab'Aziz</li>
+                        <li>Pather Panchali & Guru Dutt classics</li>
+                        <li>Shows: Foundation, Dark, Black Mirror</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Family -->
+        <section id="family">
+            <h2 class="section-title">Family & Roots</h2>
+            <p class="text-block">I come from a close-knit, upper-middle-class nuclear family originating from Ballia (East UP).</p>
+            <div class="card">
+                <p class="text-block"><strong>Father:</strong> A retired Indian Army professional. After traveling across the country during his service, he is now settled in our hometown enjoying community life.</p>
+                <p class="text-block"><strong>Mother:</strong> A homemaker whose warmth has always been the centre of our home.</p>
+                <p class="text-block"><strong>Brother:</strong> A graduate from NIT Bhopal, currently working as a software professional with a US-based AI MNC.</p>
+                <p class="text-block"><strong>Grandparents:</strong> Also retired from the Army, living with my parents.</p>
+                <p class="text-block" style="margin-top: 20px; font-style: italic; padding-top: 15px; border-top: 1px solid var(--border-color);">Growing up in Army environments exposed me to people from many regions and cultures, shaping an outlook that values adaptability, respect, and diversity. I appreciate our traditions, but I also enjoy understanding the ideas behind them rather than following them mechanically.</p>
+            </div>
+        </section>
+
+        <!-- Marriage & Looking For -->
+        <section id="looking-for">
+            <h2 class="section-title">What Marriage Means to Me</h2>
+            <p class="text-block">Marriage, to me, is not simply a social milestone. It is a lifelong partnership where two people continue growing together. I hope to build a home filled with trust, laughter, thoughtful conversations, mutual respect, and support for each other's aspirations. I believe the best relationships are those where both people feel comfortable being completely themselves.</p>
+            
+            <h3 style="margin-top: 40px; margin-bottom: 20px;">I hope to meet someone who is:</h3>
+            <div class="tag-container" style="margin-bottom: 25px;">
+                <span class="tag">Kind & Emotionally Mature</span>
+                <span class="tag">Curious about the world</span>
+                <span class="tag">Family-oriented</span>
+                <span class="tag">Grounded yet open-minded</span>
+                <span class="tag">Values experiences over appearances</span>
+            </div>
+            
+            <div class="highlight-box">
+                <h4>What Truly Matters</h4>
+                <p class="text-block" style="margin-bottom: 0;">Orthodox boundaries like caste, community, or rigid conventions hold absolutely no weight for me. I am far more interested in your mind and your purpose. If you are someone working at the forefront of scientific research, dedicating yourself to a meaningful cause, or striving to do something you feel is truly great, I want to be the partner who supports you unconditionally in that journey. Ultimately, I am looking for someone with whom I can team up to build a beautiful life together—one rooted in shared vision rather than societal expectations.</p>
+            </div>
+        </section>
+
+        <!-- AI Perspective -->
+        <section id="ai-perspective">
+            <div class="ai-section">
+                <span class="ai-disclaimer">More About Him (Written by AI)</span>
+                <h2 style="margin-bottom: 25px;">An Outside Perspective</h2>
+                <p class="text-block" style="color: var(--text-secondary);"><em>This section wasn't written by Aakash. It is an attempt by an AI to describe recurring patterns that emerged across hundreds of hours of conversations with him.</em></p>
+                
+                <div class="grid-2" style="margin-top: 35px;">
+                    <div>
+                        <h4 style="margin-bottom: 12px; font-size: 1.15rem;">A Curious Mind & Systems Thinker</h4>
+                        <p class="text-block" style="font-size: 0.95rem;">If there is one consistent theme, it is curiosity. Whether discussing machine learning, ancient civilizations, neuroscience, music, or economics, he instinctively asks deeper questions. He naturally connects ideas across disciplines—building mental models that explain how complex systems behave.</p>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 12px; font-size: 1.15rem;">Comfortable With Complexity</h4>
+                        <p class="text-block" style="font-size: 0.95rem;">He is rarely satisfied with simple answers. He prefers understanding different perspectives before forming a conclusion, and is comfortable sitting with uncertainty while exploring an idea.</p>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 12px; font-size: 1.15rem;">Appreciation for Culture</h4>
+                        <p class="text-block" style="font-size: 0.95rem;">His interest in Indian traditions appears thoughtful rather than performative. Classical music, Bharatanatyam, philosophy, and history are appreciated as living traditions that shape how people understand beauty, discipline, and meaning.</p>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 12px; font-size: 1.15rem;">A Lifelong Student</h4>
+                        <p class="text-block" style="font-size: 0.95rem;">Experiences matter more than possessions to him. A memorable trek, an engaging conversation, or discovering a new idea take precedence. Ultimately, he expects to remain a student for the rest of his life—learning is not something he hopes to finish, but something he hopes never to stop.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Closing Section -->
+        <section id="contact" style="text-align: center; padding-bottom: 100px;">
+            <h2 class="section-title">A Final Note</h2>
+            <p class="text-block" style="max-width: 700px; margin: 0 auto;">If you believe that a good life is built on curiosity, kindness, family, shared growth, and conversations that continue long after dinner is over, then we will probably have plenty to talk about.</p>
+        </section>
+
+    </div>
+</body>
+</html>
